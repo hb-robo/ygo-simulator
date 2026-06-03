@@ -1,0 +1,161 @@
+
+
+
+
+
+
+Summoning conditions are so malleable and get so vague over time that they 
+should probably be modeled separately from the nominal card type.
+
+For example, a monster might be an effect monster but no summoning condition,
+in effect a normal summon monster + effect. They could also be a monster with 
+no effect, just a summoning condition. Therefore they are separate concepts in 
+practice.
+
+
+
+This leads us to modeling CONDITIONS, which are in essence states necessary for
+something to be activated. May need to be separate from COST.
+
+CONDITIONS:
+- Tribute 
+
+- Send specific cards to GY from field or hand (used for Fusion, Ritual summoning)
+- Send number of cards to GY from field or hand 
+- Send number of specific kind of card from field or hand 
+
+- Discard specic card(s) from hand
+- Discard number of cards from hand
+- Discard number of specific kind of card from hand
+
+
+- Card Name on field
+- Number n of Cards with Type on field
+
+
+EFFECTS:
+- Draw n cards
+
+- Inflict n damage to opponent's LP
+- Inflict n damage to your own LP
+- Increase LP 
+
+- Target and destroy a specific monster
+- Destroy all opponents monsters
+- Destroy all of player's monsters
+
+- Search deck for specific card(s) and add to hand
+
+- Modify specific monster's stats
+- Modify stats of all monsters with a given property
+
+- Summon card 
+
+
+
+Sorry, let's nail this down to LOB:
+
+CONDITIONS:
+- Have a set of specific named cards in possession (field or in hand)
+    - Fusion allows set monsters to be used as material
+- Have a set of specific named cards in the hand (Exodia)
+- Have specific named card in extra deck
+- Have a specific type/race of monster face up on field
+    - Used for Dragon Capture Jar, equip spells, field spells
+- Target card is in player's possession
+- Target monster is specific attribute
+- Opponent has any monster on field
+- Opponent has a face up monster (Fissure)
+- Opponent normal summons a monster
+- Opponent's monster has ATK >= a target value
+- Opponent has n Monsters in GY
+- Opponent has > 1 monster in GY or Player has >1 monster in GY
+    - Monster Reborn
+- Monster was flip summoned
+- Monster was flipped face up
+    - this procs even if they get killed while set, since they die in face up defense position
+- Targeted card is a Spell/Trap
+    - used when you can fire at a set card 
+- Targeted backrow card is face up/down
+- Effect counter is > 0 (SORL)
+
+COSTS:
+- Send n controlled monsters to the graveyard (Tribute Summoning)
+- Send specific named cards from hand or field to GY (Fusion)
+
+EFFECTS/OUTCOMES:
+- Special summoning monster to field
+- Alter ATK/DEF of a given monster in play
+- Alter ATK/DEF of all monsters of given type in play
+- Destroy all monsters on the field
+- Destroy all monsters in opponent's monster zone
+- Destroy one of opponent's monsters with lowest ATK
+- Destroy a specific monster
+- Increase LP of specific player
+- Deal Direct Damage to player's LP 
+- Destroy specific face up Trap card
+- Destroy specific backrow card
+- Remove specific cards from play 
+- Change opponent monster to face-up attack position (even flip)
+- Flip a specific face-down monster face up
+- Flip a specific face-down monster face up and block its effect from triggering
+- Flip a specific monster to face-down DEF position 
+- Flip a specific set backrow card face up
+- Flip a specific set backrow card face down
+- Opponent monsters can't declare attack
+- Player wins duel immediately
+
+need to model mandatory effects somehow. probably a binary on the effect
+
+-----
+Added effects in DDS:
+
+CONDITIONS:
+- There is one face-down DEF monster on the field
+- Specific monster's defense is <= number
+
+
+----
+Added effects in SDY
+
+CONDITIONS:
+- A monster "of yours" was sent from field to GY this turn
+- Player has monster with stat <= target number in deck
+- Some monster stat-altering effect is in play
+
+COSTS:
+- Player loses n LP
+
+EFFECTS:
+- Alter monsters stat's for n turns only
+- Take control of opposing monster for n turns only 
+- Return targeted card to owner's hand
+- Special summon card from deck
+- Shuffle deck
+- All battle damage reduced to 0 for a turn
+- Trigger tribute summon with n card as sacrifice
+- skip battle phase
+- discard hands
+- draw n cards where n is equal to number of cards just discarded
+    - "Rummage" n cards basically, as Magic calls it
+- reverse polarity of monster stat changes
+- Player is allowed additional normal summons/sets
+
+----
+Added effects in SDK
+
+
+CONDITIONS:
+- End Phase is reached
+    - Wicked Worm - NOTE: player still has to shrink hand to 6 cards after
+- Opponent has >= 1 card in hand
+- Target monster is face up
+- ANYONE normal summons a monster 
+
+EFFECT:
+- Specific card is returned to hand
+- See n card in your opponent's hand (temporarily)
+- See n cards from top of opponents deck
+- Return cards to top of player's deck in specific order
+- Monsters with specific attribute cannot be targeted by effects
+- Card's controller gets LP increase 

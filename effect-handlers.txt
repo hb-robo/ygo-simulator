@@ -1,0 +1,7 @@
+
+
+alterMonster(target, operation, modifier)
+
+- alterMonsterLevel -> change runtime_level_override
+- alterMonsterAttr  -> change runtime_attr_override
+
